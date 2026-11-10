@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import certifications from '../data/certifications.json';
+import experience from '../data/experience.json';
+import resume from '../data/resume.json';
+
+const fmt = (d: string) => new Date(d).toLocaleDateString('en', { month: 'short', year: 'numeric' });
+const today = new Date().toISOString().slice(0, 10);
+const certs = certifications.filter((c) => !c.expires || c.expires >= today);
+---
+<Base title="Résumé" description="Résumé of Swadhin Patel — Solution Architect / Principal Consultant specialising in SAP BTP, CAP, RAP, Fiori and cloud-native ecosystems.">
+  <section class="container page resume">
+    <header class="resume-head">
+      <div>
+        <h1 class="page-title">{resume.name}</h1>
+        <p class="resume-role">{resume.headline}</p>
+        <p class="muted">{resume.location}</p>
+      </div>
+      <div class="cta no-print">
+        <a class="btn primary" href={resume.pdf} target="_blank" rel="noopener">Download PDF ↗</a>
+        <button class="btn" type="button" id="print-resume">Print</button>
+      </div>
+    </header>
+
+    <section class="section resume-section" aria-labelledby="profile">
+      <h2 class="section-title" id="profile">Profile</h2>
+      <ul class="resume-profile">
+        {resume.profile.map((p) => <li>{p}</li>)}
+      </ul>
+    </section>
+
+    <section class="section resume-section" aria-labelledby="experience">
+      <h2 class="section-title" id="experience">Professional Experience</h2>
+      <ol class="timeline">
+        {experience.map((r) => (
+          <li class="role">
+            <div class="role-head">
+              <h3>{r.title} <span class="at">· {r.company}</span></h3>
+              <p class="role-meta">{r.period} · {r.location}</p>
+            </div>
+            <ul>{r.highlights.map((h) => <li>{h}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="section resume-section" aria-labelledby="skills">
+      <h2 class="section-title" id="skills">Skills</h2>
+      <dl class="skill-groups">
+        {resume.skills.map((s) => (
+          <div class="skill-group">
+            <dt>{s.group}</dt>
+            <dd><ul class="chips">{s.items.map((i) => <li>{i}</li>)}</ul></dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="section resume-section" aria-labelledby="certifications">
+      <h2 class="section-title" id="certifications">Certifications</h2>
+      <ul class="resume-certs">
+        {certs.map((c) => (
+          <li><a href={c.url} target="_blank" rel="noopener">{c.name}</a> <span class="muted">· {c.issuer} · {fmt(c.issued)}</span></li>
+        ))}
+      </ul>
+      <p class="muted more no-print"><a href="/#certifications">Certification badges</a> · <a href="https://www.credly.com/users/swadhin" target="_blank" rel="noopener">All badges on Credly ↗</a></p>
+    </section>
+
+    <section class="section resume-section" aria-labelledby="education">
+      <h2 class="section-title" id="education">Education</h2>
+      <ol class="timeline">
+        {resume.education.map((e) => (
+          <li class="role">
+            <div class="role-head">
+              <h3>{e.degree} <span class="at">· {e.school}</span></h3>
+              <p class="role-meta">{e.period} · {e.location}</p>
+            </div>
+            <ul>{e.highlights.map((h) => <li>{h}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="section resume-section" aria-labelledby="languages">
+      <h2 class="section-title" id="languages">Languages</h2>
+      <ul class="chips">{resume.languages.map((l) => <li>{l}</li>)}</ul>
+    </section>
+  </section>
+</Base>
+
+<script>
+  document.getElementById('print-resume')?.addEventListener('click', () => window.print());
+</script>
