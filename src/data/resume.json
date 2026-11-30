@@ -3,11 +3,18 @@
   "headline": "Solution Architect / Principal Consultant",
   "location": "Heidelberg, Germany",
   "pdf": "https://flowcv.com/resume/4r0nje4jj7",
+  "contact": {
+    "emailUser": "me",
+    "emailDomain": "swadh.in",
+    "linkedin": "swadhinpatel",
+    "website": "swadh.in",
+    "github": "swadhinbharat"
+  },
   "profile": [
-    "Solution Architect & Principal Consultant with 20 years of experience specializing in SAP Technologies (BTP, CAP, RAP, Fiori, ABAP) and cloud-native ecosystems (Kubernetes, Docker, Kyma).",
-    "CKAD (Certified Kubernetes Application Developer) and 9x certified SAP specialist across Architecture, Integration Suite, BTP Administration and Generative AI (Joule).",
-    "Track record in designing enterprise-grade, full-stack BTP applications and complex Order-to-Cash (OTC) integrations across Chemical, Insurance, Public Sector and Retail industries.",
-    "Former Zonal Practice Head mentoring 50+ engineers; active contributor to public technical communities including Kubernetes Docs and SAP OpenUI5."
+    { "label": "Experienced Architect", "text": "Solution Architect & Principal Consultant with 20 years of experience specializing in SAP Technologies (BTP, CAP, RAP, Fiori, ABAP) and cloud-native ecosystems (Kubernetes, Docker, Kyma)." },
+    { "label": "Multi-Certified Expertise", "text": "10x certified SAP specialist across Architecture, Business AI, Integration Suite, BTP Administration and Generative AI (Joule); formerly CKAD (Certified Kubernetes Application Developer) certified." },
+    { "label": "Cross-Industry Delivery", "text": "Track record in designing enterprise-grade, full-stack BTP applications and complex Order-to-Cash (OTC) integrations across Chemical, Insurance, Public Sector and Retail industries." },
+    { "label": "Leadership & Open Source", "text": "Former Zonal Practice Head mentoring 50+ engineers; active contributor to public technical communities including Kubernetes Docs and SAP OpenUI5." }
   ],
   "skills": [
     { "group": "SAP Technologies", "items": ["BTP", "ABAP Cloud (RAP)", "CAP (Node.js/Java)", "SAP Fiori / UI5", "SAP HANA / CDS", "Integration Suite (CPI)", "Generative AI / Joule"] },
@@ -24,6 +31,7 @@
     {
       "degree": "BTech in Information Technology",
       "school": "College of Engineering & Technology, BPUT",
+      "url": "https://www.cet.edu.in/",
       "location": "Bhubaneswar, India",
       "period": "2001 – 2005",
       "highlights": ["Achieved 7.9 OGPA", "First Class with Honours"]
