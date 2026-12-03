@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import photo from '../assets/swadhin.jpg';
 import certifications from '../data/certifications.json';
-import experience from '../data/experience.json';
 
 const badgeImages = import.meta.glob<{ default: ImageMetadata }>('../assets/badges/*.png', { eager: true });
 const today = new Date().toISOString().slice(0, 10);
@@ -12,8 +11,6 @@ const all = certifications
   .filter((c) => c.image);
 const certs = all.filter((c) => !c.expires || c.expires >= today);
 const past = all.filter((c) => c.expires && c.expires < today);
-const recent = experience.slice(0, 3);
-const earlier = experience.slice(3);
 const fmt = (d: string) => new Date(d).toLocaleDateString('en', { month: 'short', year: 'numeric' });
 
 const expertise = [
@@ -42,36 +39,6 @@ const stack = ['SAP S/4HANA', 'SAP Business AI Platform', 'SAP CAP', 'Fiori Elem
     </div>
   </section>
 
-  <section id="experience" class="container section">
-    <h2 class="section-title">Experience</h2>
-    <ol class="timeline">
-      {recent.map((r) => (
-        <li class="role">
-            <div class="role-head">
-              <h3>{r.title} <span class="at">· {r.company}</span></h3>
-              <p class="role-meta">{r.period} · {r.location}</p>
-            </div>
-            <ul>{r.highlights.map((h) => <li>{h}</li>)}</ul>
-          </li>
-      ))}
-    </ol>
-    <details class="earlier">
-      <summary>Earlier career · 2005 – 2015</summary>
-      <ol class="timeline">
-        {earlier.map((r) => (
-          <li class="role">
-            <div class="role-head">
-              <h3>{r.title} <span class="at">· {r.company}</span></h3>
-              <p class="role-meta">{r.period} · {r.location}</p>
-            </div>
-            <ul>{r.highlights.map((h) => <li>{h}</li>)}</ul>
-          </li>
-        ))}
-      </ol>
-    </details>
-    <p class="muted more"><a href="/resume/">Full résumé</a></p>
-  </section>
-
   <section id="expertise" class="container section">
     <h2 class="section-title">Expertise</h2>
     <div class="grid">
@@ -83,6 +50,8 @@ const stack = ['SAP S/4HANA', 'SAP Business AI Platform', 'SAP CAP', 'Fiori Elem
 
   <section id="certifications" class="container section">
     <h2 class="section-title">Certifications</h2>
+    <details class="cert-toggle">
+      <summary class="btn">View all {certs.length} certification badges</summary>
     <ul class="certs">
       {certs.map((c) => (
         <li>
@@ -114,6 +83,7 @@ const stack = ['SAP S/4HANA', 'SAP Business AI Platform', 'SAP CAP', 'Fiori Elem
         </ul>
       </>
     )}
+    </details>
     <p class="muted more"><a href="https://www.credly.com/users/swadhin" target="_blank" rel="noopener">All badges on Credly ↗</a></p>
   </section>
 
