@@ -39,6 +39,7 @@ const social = [
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
+    <slot name="head" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JTCFLHT968"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
@@ -55,7 +56,7 @@ const social = [
         <label for="menu" class="menu-btn" aria-label="Toggle menu"><span></span></label>
         <nav class="links" aria-label="Primary">
           {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-          <a class="pill" href="https://flowcv.com/resume/4r0nje4jj7" target="_blank" rel="noopener">Résumé ↗</a>
+          <a class="pill" href="/resume/">Résumé</a>
         </nav>
       </div>
     </header>

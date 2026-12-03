@@ -1,0 +1,222 @@
+---
+// Résumé laid out like the FlowCV PDF: an A4 "sheet" on the site background, printable as-is.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import photo from '../assets/swadhin.jpg';
+import certifications from '../data/certifications.json';
+import experience from '../data/experience.json';
+import resume from '../data/resume.json';
+
+const today = new Date().toISOString().slice(0, 10);
+const certs = certifications
+  .filter((c) => !c.expires || c.expires >= today)
+  .sort((a, b) => b.issued.localeCompare(a.issued));
+const year = (d: string) => d.slice(0, 4);
+const c = resume.contact;
+
+// Simple 24px stroke icons (Lucide-style paths).
+const icons: Record<string, string> = {
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  linkedin: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  github: '<path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.5 6-6.6a5 5 0 0 0-1.4-3.6 4.7 4.7 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.4 0C6.1 1.1 5 1.4 5 1.4a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3.5 8.5c0 5.1 3 6.3 6 6.6a3 3 0 0 0-.9 2.4V21"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  award: '<circle cx="12" cy="9" r="6"/><path d="m8.5 14.2-1.5 7.3 5-3 5 3-1.5-7.3"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  tools: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4Z"/>',
+  cap: '<path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
+  lang: '<path d="M4 5h8M8 3v2M5.5 5c1 4 3.5 7 6.5 8.5M10.5 5C9.5 9 7 12 3.5 13.5M13 21l4-10 4 10M14.5 17.5h5"/>',
+};
+---
+<Base title="Résumé" description="Résumé of Swadhin Patel — Solution Architect / Principal Consultant specialising in SAP BTP, CAP, RAP, Fiori and cloud-native ecosystems.">
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" />
+
+  <div class="rs-resume-wrap">
+    <div class="rs-toolbar no-print">
+      <button class="btn primary" type="button" id="print-resume" title="Opens the print dialog; choose “Save as PDF” as the printer">Save as PDF</button>
+      <a class="btn" href={resume.pdf} target="_blank" rel="noopener">View on FlowCV ↗</a>
+    </div>
+
+    <article class="rs-sheet">
+      <header class="rs-head">
+        <div class="rs-head-main">
+          <h1>{resume.name}</h1>
+          <p class="rs-headline">{resume.headline}</p>
+          <ul class="rs-contacts">
+            <li id="email-item" hidden data-u={c.emailUser} data-d={c.emailDomain}><Fragment set:html={`<svg viewBox="0 0 24 24" aria-hidden="true">${icons.mail}</svg>`} /><a id="email-link"></a></li>
+            <li><Fragment set:html={`<svg viewBox="0 0 24 24" aria-hidden="true">${icons.pin}</svg>`} /><span>{resume.location}</span></li>
+            <li><Fragment set:html={`<svg viewBox="0 0 24 24" aria-hidden="true">${icons.linkedin}</svg>`} /><a href={`https://www.linkedin.com/in/${c.linkedin}`} target="_blank" rel="noopener">{c.linkedin}</a></li>
+            <li><Fragment set:html={`<svg viewBox="0 0 24 24" aria-hidden="true">${icons.globe}</svg>`} /><a href={`https://${c.website}`}>{c.website}</a></li>
+            <li><Fragment set:html={`<svg viewBox="0 0 24 24" aria-hidden="true">${icons.github}</svg>`} /><a href={`https://github.com/${c.github}`} target="_blank" rel="noopener">{c.github}</a></li>
+          </ul>
+        </div>
+        <Image class="rs-photo" src={photo} alt="Swadhin Patel" width={260} height={260} loading="eager" />
+      </header>
+
+      <section>
+        <h2><Fragment set:html={`<svg viewBox="0 0 24 24" aria-hidden="true">${icons.user}</svg>`} />Profile</h2>
+        <ul class="rs-bullets">
+          {resume.profile.map((p) => <li><strong>{p.label}:</strong> {p.text}</li>)}
+        </ul>
+      </section>
+
+      <section>
+        <h2><Fragment set:html={`<svg viewBox="0 0 24 24" aria-hidden="true">${icons.award}</svg>`} />Certifications</h2>
+        <ul class="rs-certs">
+          {certs.map((cert) => (
+            <li><a href={cert.url} target="_blank" rel="noopener">{cert.name}</a><span>{cert.issuer} · {year(cert.issued)}</span></li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2><Fragment set:html={`<svg viewBox="0 0 24 24" aria-hidden="true">${icons.briefcase}</svg>`} />Professional Experience</h2>
+        {experience.map((r) => (
+          <div class="rs-entry">
+            <div class="rs-entry-main">
+              <h3>{r.title}, <span class="rs-org">{r.company}</span></h3>
+              <ul class="rs-bullets">{r.highlights.map((h) => <li>{h}</li>)}</ul>
+            </div>
+            <div class="rs-entry-side">
+              <span>{r.period}</span>
+              <span>{r.location}</span>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2><Fragment set:html={`<svg viewBox="0 0 24 24" aria-hidden="true">${icons.tools}</svg>`} />Skills</h2>
+        <ul class="rs-skills">
+          {resume.skills.map((s) => (
+            <li><strong>{s.group}</strong> — {s.items.map((item, i) => <>{i > 0 && <span class="rs-sep" aria-hidden="true">|</span>}{item}</>)}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2><Fragment set:html={`<svg viewBox="0 0 24 24" aria-hidden="true">${icons.cap}</svg>`} />Education</h2>
+        {resume.education.map((e) => (
+          <div class="rs-entry">
+            <div class="rs-entry-main">
+              <h3>{e.degree}, <a class="rs-org" href={e.url} target="_blank" rel="noopener">{e.school}</a></h3>
+              <ul class="rs-bullets">{e.highlights.map((h) => <li>{h}</li>)}</ul>
+            </div>
+            <div class="rs-entry-side">
+              <span>{e.period}</span>
+              <span>{e.location}</span>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2><Fragment set:html={`<svg viewBox="0 0 24 24" aria-hidden="true">${icons.lang}</svg>`} />Languages</h2>
+        <p class="rs-langs">{resume.languages.map((l, i) => <>{i > 0 && <span class="rs-dot" aria-hidden="true">•</span>}{l}</>)}</p>
+      </section>
+    </article>
+  </div>
+</Base>
+
+<script>
+  document.getElementById('print-resume')?.addEventListener('click', () => window.print());
+  // Build the email link in the browser so the address never appears in the page source for scrapers.
+  const item = document.getElementById('email-item');
+  const link = document.getElementById('email-link') as HTMLAnchorElement | null;
+  if (item && link) {
+    const addr = `${item.dataset.u}@${item.dataset.d}`;
+    link.href = `mailto:${addr}`;
+    link.textContent = addr;
+    item.hidden = false;
+  }
+</script>
+
+<style>
+  .rs-resume-wrap { max-width: calc(210mm + 2rem); margin: 0 auto; padding: 2rem 1rem 4rem; }
+  .rs-toolbar { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: flex-end; margin-bottom: 1rem; }
+  /* <button> doesn't inherit font or colour by default; match the link button next to it. */
+  .rs-toolbar button { font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer; }
+
+  /* The sheet follows the site theme: a dark card in dark mode, a white page in light mode.
+     --rs-ink is the text and rule colour; print forces black on white. */
+  .rs-sheet {
+    --rs-ink: var(--text);
+    --rs-soft: var(--muted);
+    background: var(--surface); color: var(--rs-ink);
+    border: 1px solid var(--border);
+    font-family: "Source Sans 3", "Source Sans Pro", "Noto Sans", system-ui, sans-serif;
+    font-size: 10.5pt; line-height: 1.55;
+    padding: 20mm 22mm 18mm;
+    border-radius: 12px;
+  }
+  .rs-sheet a { color: inherit; text-decoration: none; }
+  .rs-sheet a:hover { text-decoration: underline; }
+
+  .rs-head { display: flex; justify-content: space-between; gap: 1.6em; margin-bottom: .6em; }
+  .rs-head-main { flex: 1; min-width: 0; }
+  .rs-sheet h1 { font-size: 21pt; line-height: 1.3; font-weight: 700; letter-spacing: 0; margin: 0 0 .15em; }
+  .rs-headline { font-size: 16.5pt; font-style: italic; margin: 0 0 .9em; line-height: 1.35; }
+  .rs-contacts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45em 2em; }
+  .rs-contacts li { display: flex; align-items: center; gap: .75em; min-width: 0; overflow-wrap: anywhere; }
+  .rs-contacts li[hidden] { display: none; }
+  .rs-photo { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; flex-shrink: 0; margin-top: 4px; }
+
+  /* :global because the icons are injected with set:html and don't carry Astro's scope attribute. */
+  .rs-sheet :global(svg) { width: 1.1em; height: 1.1em; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .rs-sheet section { margin-top: 1.1em; }
+  .rs-sheet h2 {
+    display: flex; align-items: center; gap: .5em;
+    font-size: 12pt; font-weight: 700; letter-spacing: .5px; line-height: 1.6;
+    text-transform: none; color: var(--rs-ink);
+    border-bottom: 2px solid var(--rs-ink); padding-bottom: .1em; margin: 0 0 .6em;
+  }
+
+  .rs-bullets { margin: 0; padding-left: 1.05em; }
+  .rs-bullets li { margin: 0 0 .15em; padding-left: .1em; }
+  .rs-bullets li::marker { content: "•  "; }
+
+  .rs-entry { display: flex; gap: 1em; padding-bottom: 12px; break-inside: avoid; }
+  .rs-entry-main { width: 78%; }
+  .rs-entry-side { width: 22%; display: flex; flex-direction: column; align-items: flex-end; text-align: end; color: var(--rs-soft); }
+  .rs-sheet h3 { font-size: 1em; font-weight: 700; margin: 0 0 .1em; letter-spacing: 0; line-height: 1.55; }
+
+  .rs-certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3em 2em; }
+  .rs-certs li { display: flex; justify-content: space-between; gap: 1em; }
+  .rs-certs a { font-weight: 600; }
+  .rs-certs span { white-space: nowrap; color: var(--rs-soft); }
+
+  .rs-skills { list-style: none; margin: 0; padding: 0; }
+  .rs-skills li { margin: 0 0 .3em; }
+  .rs-sep { padding: 0 .4em; opacity: .6; }
+  .rs-langs { margin: 0; }
+  .rs-dot { padding: 0 .7em; }
+
+  /* Phones: let the sheet use the full width and stack the side column. */
+  @media screen and (max-width: 760px) {
+    .rs-resume-wrap { padding: 1rem .5rem 3rem; }
+    .rs-toolbar { justify-content: center; }
+    .rs-sheet { padding: 1.5rem 1.1rem; font-size: 10.5pt; }
+    .rs-head { flex-direction: column-reverse; align-items: flex-start; }
+    .rs-photo { width: 96px; height: 96px; }
+    .rs-contacts, .rs-certs { grid-template-columns: 1fr; }
+    .rs-entry { flex-direction: column; gap: 0; }
+    .rs-entry-main, .rs-entry-side { width: 100%; }
+    .rs-entry-side { order: -1; flex-direction: row; gap: .5em; align-items: baseline; font-style: italic; text-align: start; }
+    .rs-entry-side span + span::before { content: "· "; }
+  }
+
+  /* Print: just the sheet, A4, no site chrome. */
+  /* Margins live on the page box so every printed page gets them, not just the first. */
+  @page { size: A4; margin: 16mm 0 14mm; }
+  @media print {
+    :global(.nav), :global(.footer), :global(.skip), .no-print { display: none !important; }
+    :global(body) { background: #fff; }
+    .rs-resume-wrap { max-width: none; padding: 0; }
+    .rs-sheet { --rs-ink: #000; --rs-soft: #000; background: #fff; border: 0; border-radius: 0; width: 100%; padding: 0 22mm; font-size: 10pt; }
+    .rs-head { break-inside: avoid-page; }
+    .rs-sheet h2 { break-after: avoid-page; }
+    .rs-sheet a:hover { text-decoration: none; }
+  }
+</style>

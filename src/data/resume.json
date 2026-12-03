@@ -1,0 +1,41 @@
+{
+  "name": "Swadhin Patel",
+  "headline": "Solution Architect / Principal Consultant",
+  "location": "Heidelberg, Germany",
+  "pdf": "https://flowcv.com/resume/4r0nje4jj7",
+  "contact": {
+    "emailUser": "me",
+    "emailDomain": "swadh.in",
+    "linkedin": "swadhinpatel",
+    "website": "swadh.in",
+    "github": "swadhinbharat"
+  },
+  "profile": [
+    { "label": "Experienced Architect", "text": "Solution Architect & Principal Consultant with 20 years of experience specializing in SAP Technologies (BTP, CAP, RAP, Fiori, ABAP) and cloud-native ecosystems (Kubernetes, Docker, Kyma)." },
+    { "label": "Multi-Certified Expertise", "text": "10x certified SAP specialist across Architecture, Business AI, Integration Suite, BTP Administration and Generative AI (Joule); formerly CKAD (Certified Kubernetes Application Developer) certified." },
+    { "label": "Cross-Industry Delivery", "text": "Track record in designing enterprise-grade, full-stack BTP applications and complex Order-to-Cash (OTC) integrations across Chemical, Insurance, Public Sector and Retail industries." },
+    { "label": "Leadership & Open Source", "text": "Former Zonal Practice Head mentoring 50+ engineers; active contributor to public technical communities including Kubernetes Docs and SAP OpenUI5." }
+  ],
+  "skills": [
+    { "group": "SAP Technologies", "items": ["BTP", "ABAP Cloud (RAP)", "CAP (Node.js/Java)", "SAP Fiori / UI5", "SAP HANA / CDS", "Integration Suite (CPI)", "Generative AI / Joule"] },
+    { "group": "Cloud & DevOps", "items": ["Kubernetes", "Kyma", "Docker", "Cloud Foundry", "Helm", "Terraform", "Ansible"] },
+    { "group": "Programming & Web", "items": ["JavaScript / TypeScript", "Python", "Java", "Groovy", "GoLang", "HTML5 / CSS3", "XML / XSLT"] },
+    { "group": "Integration & Eventing", "items": ["SAP Event Mesh", "Advanced Event Mesh", "Apache Kafka", "REST / OData", "SOAP"] },
+    { "group": "Database", "items": ["SAP HANA", "PostgreSQL", "MySQL", "SQLite"] },
+    { "group": "Testing", "items": ["Jest", "SAP START", "OPA5", "Chai", "Karma", "SoapUI", "Postman", "Bruno"] },
+    { "group": "Observability", "items": ["Grafana", "Prometheus", "Kibana", "Jaeger"] },
+    { "group": "Security", "items": ["SAP IAM", "OAuth / OpenID", "Checkmarx", "SonarQube", "Sonatype Nexus"] },
+    { "group": "Tools", "items": ["JMeter", "Gerrit", "GitHub", "GitLab", "BitBucket", "Jira", "Slack"] }
+  ],
+  "education": [
+    {
+      "degree": "BTech in Information Technology",
+      "school": "College of Engineering & Technology, BPUT",
+      "url": "https://www.cet.edu.in/",
+      "location": "Bhubaneswar, India",
+      "period": "2001 – 2005",
+      "highlights": ["Achieved 7.9 OGPA", "First Class with Honours"]
+    }
+  ],
+  "languages": ["English", "Hindi", "Odia", "German"]
+}
