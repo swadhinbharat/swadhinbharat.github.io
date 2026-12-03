@@ -5,9 +5,9 @@
     "location": "Germany",
     "period": "Apr 2025 – Present",
     "highlights": [
-      "Architect and build full-stack SAP BTP applications for a leading global chemical company.",
-      "Engineer end-to-end Order-to-Cash integrations across SAP and non-SAP landscapes, using REST/OData and event-driven messaging.",
-      "Drive cloud-native standards, governance and CI strategy across cross-functional delivery teams."
+      "Technical Cloud Architect for a large US healthcare company's finance transformation: designing integration and data processing on SAP BTP, Datasphere and Integration Suite that moves Oracle source data into S/4HANA, with validation, transformation, orchestration and financial posting.",
+      "Designed and built SAP solutions for a leading global chemical company's Order-to-Cash landscape across 30 locations, processing millions of transactions a month, using CAP, Fiori, ABAP, HANA and Integration Suite.",
+      "Architected event-driven integrations with Apache Kafka connecting SAP ECC, S/4HANA, in-house applications and third-party vendor systems."
     ]
   },
   {
