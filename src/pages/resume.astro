@@ -18,6 +18,9 @@ const featured = resume.certifications.featured
   .map((f) => ({ ...f, cert: current.find((c) => c.name === f.name) }))
   .filter((f) => f.cert);
 const moreCerts = current.length - featured.length;
+// The summary's {sapCerts} placeholder is filled in at build time, so the weekly Credly sync keeps it right.
+const sapCerts = current.filter((c) => c.issuer === 'SAP').length;
+const summary = resume.summary.replace('{sapCerts}', String(sapCerts));
 
 const { detailedRoles, maxBullets } = resume.experience;
 const recent = experience.slice(0, detailedRoles);
@@ -100,7 +103,7 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ic
         <header class="rs-head">
           <h1>{resume.name}</h1>
           <p class="rs-headline">{resume.headline}</p>
-          <p class="rs-summary">{resume.summary}</p>
+          <p class="rs-summary">{summary}</p>
         </header>
 
         <section>
