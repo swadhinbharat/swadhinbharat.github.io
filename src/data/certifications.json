@@ -1,5 +1,13 @@
 [
   {
+    "id": "7f217420-311d-4393-bf90-25c26a9a1fe3",
+    "name": "Joule Studio Developer",
+    "issuer": "SAP",
+    "issued": "2026-12-05",
+    "expires": "2027-12-06",
+    "url": "https://www.credly.com/badges/7f217420-311d-4393-bf90-25c26a9a1fe3"
+  },
+  {
     "id": "790ba98b-c431-429d-9fc1-b1e2fc518291",
     "name": "Solution Architect - SAP Business AI Platform",
     "issuer": "SAP",
@@ -24,12 +32,12 @@
     "url": "https://www.credly.com/badges/50892b04-7e03-42de-bb4d-835cea088d9e"
   },
   {
-    "id": "89a27b4e-ba75-41f7-9828-c5afd5b98abe",
+    "id": "a52bf770-a155-4e3d-9787-dd873de20ed3",
     "name": "SAP Build Developer",
     "issuer": "SAP",
     "issued": "2026-01-21",
-    "expires": "2027-01-22",
-    "url": "https://www.credly.com/badges/89a27b4e-ba75-41f7-9828-c5afd5b98abe"
+    "expires": "2028-01-23",
+    "url": "https://www.credly.com/badges/a52bf770-a155-4e3d-9787-dd873de20ed3"
   },
   {
     "id": "27b4c828-2cda-40b8-8cd2-7a03d10b8064",

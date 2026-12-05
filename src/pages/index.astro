@@ -3,14 +3,18 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import photo from '../assets/swadhin.jpg';
 import certifications from '../data/certifications.json';
+import resume from '../data/resume.json';
 
 const badgeImages = import.meta.glob<{ default: ImageMetadata }>('../assets/badges/*.png', { eager: true });
 const today = new Date().toISOString().slice(0, 10);
 const all = certifications
   .map((c) => ({ ...c, image: badgeImages[`../assets/badges/${c.id}.png`]?.default }))
   .filter((c) => c.image);
-const certs = all.filter((c) => !c.expires || c.expires >= today);
-const past = all.filter((c) => c.expires && c.expires < today);
+// Expired and superseded badges (e.g. an older version of a renewed architect cert) go under "Previously certified".
+const isPast = (c: (typeof all)[number]) =>
+  (c.expires && c.expires < today) || resume.certifications.superseded.includes(c.name);
+const certs = all.filter((c) => !isPast(c));
+const past = all.filter(isPast);
 const fmt = (d: string) => new Date(d).toLocaleDateString('en', { month: 'short', year: 'numeric' });
 
 const expertise = [
