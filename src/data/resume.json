@@ -9,7 +9,7 @@
     "website": "swadh.in",
     "github": "swadhinbharat"
   },
-  "summary": "Solution Architect and Principal Consultant with 20 years in SAP technology. Currently building on SAP BTP with CAP, Cloud Integration (CPI), Event Mesh and Datasphere, backed by deep ABAP, RAP and Fiori experience and cloud-native platforms (Kubernetes, Kyma). {sapCerts}x SAP certified. I design full-stack BTP applications and Order-to-Cash integrations for chemical, healthcare, insurance, agriculture, public-sector and retail clients, and have led practices of 50+ engineers.",
+  "summary": "I help enterprises connect SAP S/4HANA with everything around it. Lead Solution Architect with 20 years in SAP, now focused on SAP BTP: event-driven integration (Integration Suite, Event Mesh, Kafka), data (Datasphere, Business Data Cloud), CAP and Fiori applications, and business AI with SAP AI Core and Joule. Former SAP Labs engineer, {sapCerts}x SAP certified, and a practice lead who has grown teams of 50+ engineers across Europe and Asia.",
   "experience": {
     "detailedRoles": 3,
     "maxBullets": 3
