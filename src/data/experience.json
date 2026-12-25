@@ -5,9 +5,9 @@
     "location": "Germany",
     "period": "Apr 2025 – Present",
     "highlights": [
-      "Technical Cloud Architect for a large US healthcare company's finance transformation: designing integration and data processing on SAP BTP, Datasphere and Integration Suite that moves Oracle source data into S/4HANA, with validation, transformation, orchestration and financial posting.",
-      "Designed and built SAP solutions for a leading global chemical company's Order-to-Cash landscape across 30 locations, processing millions of transactions a month, using CAP, Fiori, ABAP, HANA and Integration Suite.",
-      "Architected event-driven integrations with Apache Kafka connecting SAP ECC, S/4HANA, in-house applications and third-party vendor systems."
+      "Lead Solution Architect for a large US healthcare company's finance transformation (since Nov 2026): designed an event-driven journal-entry integration from Oracle and Azure-hosted partner feeds into SAP S/4HANA Cloud Private Edition with SAP Event Mesh, Cloud Integration and SAP Datasphere, plus a CAP and Fiori correction hub with SAP AI Core suggestions and four-eyes approval.",
+      "Designed and built SAP solutions for a leading global chemical company's Order-to-Cash landscape (2025–2026) across 30 locations, processing millions of transactions a month, using CAP, Fiori, ABAP, HANA and Integration Suite.",
+      "For the same client, architected event-driven integrations with Apache Kafka connecting SAP ECC, S/4HANA, in-house applications and third-party vendor systems."
     ]
   },
   {
@@ -16,9 +16,10 @@
     "location": "Singapore",
     "period": "Apr 2018 – Mar 2025",
     "highlights": [
-      "Established and led Competency Centers for SAP Fiori, RAP and CAP (Node.js) on BTP, upskilling 20+ engineers per center.",
-      "Architected enterprise cloud-native BTP products published and commercialized on the SAP Store.",
+      "Led the SAP S/4HANA Cloud and SAP Intelligent Agriculture implementation for a large US agriculture company (2024), designing the SIA–S/4HANA integrations and process automation.",
+      "Architected enterprise cloud-native BTP products published and commercialized on the SAP Store, including the Sustainability Survey Portal (CAP), which collects ESG data for SAP Sustainability Control Tower.",
       "Co-engineered SAP S/4HANA Insurance Suite across four major releases with SAP core teams, and moved legacy insurance deployments to SAP Kyma with Docker, Helm and CI/CD.",
+      "Established and led Competency Centers for SAP Fiori, RAP and CAP (Node.js) on BTP, upskilling 20+ engineers per center.",
       "Led the Community of Technology as Zonal Practice Head, mentoring 50+ engineers and incubating internal SaaS products."
     ]
   },
